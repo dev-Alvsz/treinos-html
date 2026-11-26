@@ -126,13 +126,13 @@ títulos, imagens) deve ser posicionado.--->
             <li>Leite</li>
         </ul>
 
-    <!------------------------------------------>
+    <!---------------------------------------------------->
 
     /* Conteúdo Independente e autossuficiente - <article> */
 
         <!--Ele é utilizado para estruturar o conteúdo de forma semântica, permitindo que o conteúdo seja lido e entendido independentemente do contexto em que está inserido.-->
         
-    <!------------------------------------------>
+    <!----------------------------------------------------->
 
     /* A Tag <form>: */
         <!--Você deve envolver todos os seus campos de entrada de dados dentro desta tag.-->
@@ -141,7 +141,7 @@ títulos, imagens) deve ser posicionado.--->
             <!--Todos os campos de input, botões, e labels vão aqui dentro-->
         </form>
 
-    <!------------------------------------------>
+    <!---------------------------------------------------->
 
        /* Atributos do <form> */
 
@@ -162,7 +162,7 @@ títulos, imagens) deve ser posicionado.--->
         <!--Exemplo-->
             <form action="/cadastro" method="POST">
 
-    <!------------------------------------------>
+    <!------------------------------------------------------>
 
      /* Campos de Entrada de Dados - <input> */
         <!--O elemento <input> é a esrela de qualquer formulário. Ele é um Elemento Vazio (não tem tag de fechamento) e sua função é totalmente definida pelo atributo type.-->
@@ -198,4 +198,236 @@ títulos, imagens) deve ser posicionado.--->
                 <label for="nomeUsuário">Nome Completo:</label>
                 <input type="text" id="nomeUsuário" name="nome">
 
-        /*  Área de Texto
+    /*  Área de Texto Multilinha (<textarea>) */
+
+        <!--Se você precisa de mais de uma linha de texto (como para uma mensagem ou feedback), use <textarea>-->
+
+            <!--Diferente de <input>: -->
+                <textarea> não é um elemento vaxio; ele tem uma tag de fechamento (</textarea>).
+
+        <!--Conteúdo Padrão: o texto que você colocar entre a tags será o texto inicial do campo.-->
+
+            <textarea name="mensagem" rows="5" cols="40">
+                Deixe sua mensagem aqui...
+            </textarea>
+
+    /* Botões (<button>)
+
+        <!--Embora você possa criar um botão de envio com <input type="submit">, a tag <button> oferece mais flexibilidade (você pode colocar HTML, como imagens, dentro dela).
+        
+        O <button> precisa do atritbuto trype para funcionar corretamente num formulário:-->
+
+            - type="valor" (Função)
+
+            - submit Padrão (Envie o formulários.)
+
+            - reset (Limpa todos os corpos do formulário.)
+
+            - button (Botão comum, sem ação padrão de formulário (usado cm JavaScript.))
+
+    /* Listas Suspensas - <select> */
+        <!--Para permitir que o usuário escolha um item em uma lista demopções predefinidas, usamos dois elemntos aninhados: -->
+
+        <!--<select>: o contêiner da lista suspensa.
+        <option>: cada item indivial da lista.-->
+
+            <label for="cidade">Selecione sua Cidade:</label>
+            <select id="cidade" name="cidade-escolha">
+                <option value="">-- Escolha uma --</option>
+                <option value="sp">São Paulo</option>
+                <option value="rj">Rio de Janeiro</option>
+            </select>
+
+        <!--value no <option>: o texto que vai para o servidor não é o texto visível ("São Paulo"), mas sim o valor do atributo value ("sp").-->
+
+    /* Atributos para Validação e Acessibilidade */
+        <!--Além do type e do id/for, existem atributos cruciais para a usabilidadee validação dos dados: -->
+
+            - nome (Obrigatório! É o nome qeu o servidor usa para identificar o dado. Sem ele, o campo não é enviado.)
+
+            - placeholder (Texto "fanstama" dentro do campo que sigere o formato esperado. Desaperece ao digitar.)
+
+            - required (Atributo booleano (só precisa ser declarado). Impede o envio do formulário se o campo estiver vazio)
+
+            - maxlength (Limita o número máximo de caracteres qeu podem ser digitados.)
+
+            - minlength (Define o número minímo de caracteres exigidos.)
+
+    /* Organização com fidelset e legend */
+            <!--Para agrupar campos relacionados (como dados pessoais vs. endereço) e melhorar a acessibilidade , usamos: -->
+
+            <fieldset> : cria um agrupamento visual e semântico de vários campos.
+            <legend>: define um título ou legenda para aquele agrupamento dentro do <fieldset>
+
+                <fieldset>
+                    <legend>Informação de Login</legend>
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email">
+                    <!--Mais campos relacionados ao login aqui...-->
+                </fieldset>
+
+      <!------------------------------------------------->
+    
+      /* A tag - <select> */
+        <!--é usado para criar menus suspensos que permitem ao usuário selecionar uma ou mais opções. Ele é amplamente utilizado em formulários para coletar entradas do usuário.-->
+
+            <label for="carros">Escolha um carro:</label>
+            <select name="carros" id="carro">
+                <option value="volvo">Volvo</option>
+                <option value="saab">Saab</option>
+                <option value="mercedes">Mercedes</option>
+                <option value="audi">Audi</option>
+            </select>
+     <!--------------------------------------------------->
+    
+        /* Tag - <option> */
+            <!--é utilizada em formulários web para criar opções dentro de um elemento HTML5 <select>. <optgroup ou <datalist>. Ela representa um item específico dentro de uma lista suspensa, permitindo que os usuários selecione um item. Cada <option> possui um atributo value que define o valor que será enviado ao servidor quando a opção é selecionada. Além disso, a tag pode ser escrita como um par ou como uma tag autofechante, dependendo do contexto em que é utilizada.-->
+
+                <select>
+                    <option value="computers">Computador</option>
+                    <option value="notebook">Notebook</opt>
+                    <option value="tablet">Tablet</option>
+                </select>
+
+     <!---------------------------------------------------> 
+        /* Estrutura Semântica do HTML */
+
+            <header> - Cabeçalho Introdutório (Contém o logotipo, o título principal [<h1>], ou informações introdutórios de uma seção ou da página.)
+
+            <nav> - Navegação (Agrupa links de navegação principais [o menu do site]).
+            
+            <main> - Conteúdo Principal (Contém o conteúdo exclusiivo e central da página. Deve haver apenas um <main> por documento.)
+
+            <article> - Conteúdo Independente (Usado para conteúdo que pode ser distribuido ou lido sozinho [ex: post de blog, noticia, comentário.)
+
+            <section> - Seção Genérica (Agrupa conteúdo tematicamente relacionado. geralmente introduzido por um título [<h2>].)
+
+            <aside> - Conteúdo Lateral/relacionado (Conteúdo, mas separado do conteúdo principal [ex: barra lateral, banner de anúncio].)
+
+            <footer> - Rodapé (Conteúdo informações finais, como autorais, links de contato ou links de navegação secundária.)
+
+    <!----------------------------------------------------->                
+        /* A importância de usar a Tag Certa */
+                
+            Usar, por exemplo, <nav> em vez de apenas <e> para o seu menu, diz o navegador: "Este bloco é essencial para navegação." Isso melhora: 
+              - Acessibilidade: Leitores de tela podem pular diretamente para a navegação ou para o conteúdo principal.
+              - SEO: Robôs de busca entendem a relevância de cada parte do seu conteúdo.
+ 
+    <!--------------------------------------------------->   
+              
+        /* Agrupamento Genérico - div e span */
+        
+            Nem todos os agrupamentos têm um significado semântico específico. É aí que entram os elementos mais genéricos e flexíveis que você já viu: <div> e.
+
+            <!--(Elemento de Bloco)
+                Função: Agrupar grandes blocos de conteúdo para poderem ser estilizados ou manioulados com CSS, ou JavaScript.
+
+                Comportamento: É um elemento de bloco, ou seja, ele força uma uqebra de linha antes e depois, ocupando toda a largura disponível.
+                
+                Uso: Quando nenhuma das tags semânticas (<section>, <articles>, etc.) se encaixa.-->
+
+     <!--------------------------------------------------->
+
+        /* Elemento Inline */
+            
+            <!--Função: Aplicar estilos ou manipulação a pequenas partes de texto, ou conteúdo em uma linha.
+            
+            Comportamento: É um elemento inline (em linha), ou seja, ele só ocupa o espaço necessário e não força qeubra de linha.
+            
+            Uso: Para colorir ou destacar uma única palavra em um parágrafo.-->
+
+     <!---------------------------------------------------->
+
+        /* Hierarquia e estrutura da Página */
+
+           A estrutura de uma página bem organizada usa a combinação de semântica e agrupamento genérico:
+
+                <header>
+                    <h1>Título do Site</h1>
+                    <nav>
+                        </nav>
+                </header>
+
+                <main>
+                    <section>
+                        <h2>Uma Seção Temática</h2>
+                        <div class="bloco-de-layout">
+                        <article>Conteúdo independente</article>
+                        </div>
+                    </section>
+                </main>
+
+     <!--------------------------------------------------->
+
+        /* CSS - Cascadinf Style Sheets */
+
+            CSS é a roupa, maquiagem e a decoração. è a linguagem responsável por todo o aspecto visual da sua página. O que é?
+            É a linguagem qeu descreve como os elementos HTML devem exibidos na tela. Ele governa:
+
+            <!--Cores: Texto, fundo, bordas.
+            
+            Fontes: Tipo, tamanho, estilo.
+            
+            Layout: Posição dos elementos, margens, espaçamentos, e a criação de colunas.-->
+
+            Como aplicarp CSS ao HTML?
+
+            Existem três maneiras pricipais de conectar o CSS ao seu HTML. A melhor prática é a Folha de Estilo Externa.
+                - Folha de Estilo Externa (Método Profissional)
+
+                - Você cria um arquivo seperado (style.css)
+            Você "linka" esse arquivo ao seu HTML usando a tag <link> dentro do <head>:
+
+                <head>
+                    <link rel="stylesheet" href="style.css">
+                </head>
+
+            Vantagem: Mantém o HTML limpo e permite que um único arqiuvo CSS estilize várias páginas.
+
+        /* CSS Interno */
+            Você escreve o CSS dentro da tag
+            Usado para estilos específicos para apenas aquela página.
+        
+        /* CSS Inline (A Ser Evitado!)
+            Você aplica o estio diretamente na taag HTML usando o atributo style.
+            Desvantagem: Mistura estilo e estrutura, tornando o código desorganizado e difícil de manter.
+
+                <h1 style="color: blue">Título</h1>
+
+    <!------------------------------------------------------->
+        
+        /* Estrutura do CSS: Seletores e Proriedades */
+            
+            O CSS trabalha através de Regras. Uma regra CSS doiz ao navegador: "Pegue este elemento (Seletor) e aplique estas modificações (Declaração)."
+
+            /* Estrutura da Regra CSS */
+            
+            Uma regra CSS é composta por:
+
+                - Seletor: O elemento HTML que você deseja estilizar (ex:h1,p,.minha-classe).
+
+                - Declaração: Envolvida por chaves {}.
+                Consiste em pares de Proriedades e Valor.
+
+            Sintaxe:
+            seletor {
+                propriedade: valor;
+                propriedade-2: valor-2;
+            }
+            
+    <!------------------------------------------------------->
+
+        /* Seletores Fundamentais
+
+            Como o CSS sabe qual elemento estiilizar?
+            Pelos Seletores:
+
+                Seletor de Tag (Tipo)
+
+                - Seleciona todos os elementos daquela tag.
+
+                - Exemplo: p { color:gray;} (Aplica cor cinza a todos os parágrafos).
+
+                Seletor de Classe
+
+                - Seleciona elementos com atributo class específico. É o seletor mais usado.
